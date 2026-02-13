@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 92%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 92%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 92%;
+    --primary: 348 70% 35%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 85%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 348 70% 35%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 348 70% 35%;
+    --chart-1: 348 70% 40%;
+    --chart-2: 348 50% 30%;
+    --chart-3: 0 0% 40%;
+    --chart-4: 348 60% 50%;
+    --chart-5: 0 0% 60%;
+    --radius: 0.75rem;
+    --crimson: 348 70% 35%;
+    --crimson-light: 348 65% 45%;
+    --crimson-glow: 348 80% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Crimson glow effect */
+.crimson-glow {
+  box-shadow: 0 0 40px -10px hsl(348 80% 25% / 0.4),
+    0 0 80px -20px hsl(348 80% 25% / 0.2);
+}
+
+/* Subtle border glow */
+.border-glow {
+  border: 1px solid hsl(348 70% 35% / 0.25);
+  box-shadow: 0 0 20px -8px hsl(348 80% 25% / 0.3),
+    inset 0 0 20px -12px hsl(348 80% 25% / 0.1);
+}
+
+/* Reflection effect */
+.reflection {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    hsl(0 0% 92%) 0%,
+    hsl(0 0% 92%) 50%,
+    hsl(0 0% 30%) 100%
+  );
+}
+
+/* Fade in animation */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animation-delay-600 {
+  animation-delay: 600ms;
+}
+
+.animation-delay-800 {
+  animation-delay: 800ms;
+}
+
+/* Side glow */
+.side-glow-left::before {
+  content: "";
+  position: absolute;
+  left: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 200px;
+  height: 400px;
+  background: radial-gradient(
+    ellipse at center,
+    hsl(348 80% 25% / 0.15) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.side-glow-right::after {
+  content: "";
+  position: absolute;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 200px;
+  height: 400px;
+  background: radial-gradient(
+    ellipse at center,
+    hsl(348 80% 25% / 0.15) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
